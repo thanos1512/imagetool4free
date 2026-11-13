@@ -24,7 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2885801344245320" crossorigin="anonymous"></script>
@@ -92,14 +92,14 @@
     <p class="foot-note">© 2026 ImageTools4Free. All image processing happens in your browser. Your files are never uploaded.</p>
   </div>
 </footer>
-<script src="/assets/common.js?v=9"></script>
+<script src="/assets/common.js?v=10"></script>
 <script>
 function metaLoad(inp){
   loadImg(inp.files[0],'meta',function(img,file){
     var box=document.getElementById('meta-preview');
-    box.innerHTML='<img src="'+img.src+'" alt="preview" style="max-width:100%;max-height:220px;border-radius:8px">';
+    box.innerHTML='<img src="'+img.src+'" alt="Preview of your image" style="max-width:100%;max-height:220px;border-radius:8px">';
     var rows=[['File Name',file.name],['File Type',file.type||'Unknown'],['File Size',fmtSize(file.size)+' ('+file.size.toLocaleString()+' bytes)'],['Width',img.width+' pixels'],['Height',img.height+' pixels'],['Aspect Ratio',(img.width/img.height).toFixed(3)+':1'],['Megapixels',(img.width*img.height/1e6).toFixed(2)+' MP'],['Last Modified',new Date(file.lastModified).toLocaleString()]];
-    document.getElementById('meta-tbl').innerHTML=rows.map(function(r){return'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
+    document.getElementById('meta-tbl').innerHTML=rows.map(function(r){return'<tr><th scope="row">'+r[0]+'</th><td>'+esc(r[1])+'</td></tr>';}).join('');
     document.getElementById('meta-result').style.display='block';
   });
 }

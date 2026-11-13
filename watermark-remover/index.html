@@ -24,7 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2885801344245320" crossorigin="anonymous"></script>
@@ -119,7 +119,7 @@
     <p class="foot-note">© 2026 ImageTools4Free. All image processing happens in your browser. Your files are never uploaded.</p>
   </div>
 </footer>
-<script src="/assets/common.js?v=9"></script>
+<script src="/assets/common.js?v=10"></script>
 <script>
 var wr={c:null,o:null,ctx:null,octx:null,mask:null,w:0,h:0,hist:[],down:false,last:null};
 function wrLoad(inp){loadImg(inp.files[0],'wr',function(img){
@@ -182,7 +182,7 @@ function wrUndo(){
   wr.mask=h.m;wrDrawMask();wrSync();
 }
 function wrClear(){if(!wr.mask)return;wr.hist.push({t:'s',m:wr.mask.slice()});wr.mask=new Uint8Array(wr.w*wr.h);wrDrawMask();wrSync();}
-function wrDownload(){exportImage(wr.c,'edited');}
+function wrDownload(){exportImage(wr.c,outName('wr','-edited','edited'));}
 </script>
 </body>
 </html>

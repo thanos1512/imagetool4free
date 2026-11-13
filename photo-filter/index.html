@@ -24,7 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2885801344245320" crossorigin="anonymous"></script>
@@ -112,7 +112,7 @@
     <p class="foot-note">© 2026 ImageTools4Free. All image processing happens in your browser. Your files are never uploaded.</p>
   </div>
 </footer>
-<script src="/assets/common.js?v=9"></script>
+<script src="/assets/common.js?v=10"></script>
 <script>
 var PF_S=[['br','Brightness',-100,100],['ct','Contrast',-100,100],['sa','Saturation',-100,100],['wa','Warmth',-100,100],['fd','Fade',0,100],['vg','Vignette',0,100]];
 var PF_P={'Original':{},'Vivid':{br:5,ct:15,sa:35},'Warm':{wa:35,sa:10},'Cool':{wa:-35,sa:5},'Vintage':{wa:30,sa:-35,fd:35,ct:-10,vg:40},'Black & white':{sa:-100,ct:20},'Fade':{fd:45,sa:-15,br:5},'Dramatic':{ct:40,sa:-20,vg:55,br:-5}};
@@ -157,7 +157,7 @@ function pfDownload(){
   var s=Math.min(1,Math.sqrt(24e6/(img.width*img.height))),w=Math.round(img.width*s),h=Math.round(img.height*s);
   var c=cv(w,h),x=c.getContext('2d');x.drawImage(img,0,0,w,h);
   var im=x.getImageData(0,0,w,h);applyFilter(im,pf.v);x.putImageData(im,0,0);
-  exportImage(c,'filtered');
+  exportImage(c,outName('pf','-filtered','filtered'));
 }
 </script>
 </body>

@@ -7,6 +7,16 @@ function loadImg(file, key, cb) {
   img.onerror=function(){toast('This picture could not be opened. Try saving it as JPG or PNG first.');};
   img.src=URL.createObjectURL(file);
 }
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+// Download name based on the original file: "holiday.jpg" + "-rotated" -> "holiday-rotated"
+function outName(key,suffix,fallback){var f=files[key];return (f&&f.name?cleanName(f.name):(fallback||'image'))+(suffix||'');}
+// A small copy of an image (or canvas) for fast on-screen previews.
+function thumbCanvas(src,max){var s=Math.min(1,(max||1000)/Math.max(src.width,src.height)),c=cv(Math.max(1,Math.round(src.width*s)),Math.max(1,Math.round(src.height*s)));
+  var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c;}
+function copyText(text,okMsg){
+  function fail(){toast('Copy failed. Select the text and copy it yourself.');}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){toast(okMsg||'Copied.');},fail);else fail();
+}
 function fmtSize(b){
   if(b<1024)return b+' B';
   if(b<1048576)return(b/1024).toFixed(1)+' KB';
@@ -31,7 +41,7 @@ function showPreview(id,img,file){
     +'<div class="img-stats">'
     +'<div class="img-stat"><div class="img-stat-val">'+img.width+' × '+img.height+'</div><div class="img-stat-key">Pixels</div></div>'
     +'<div class="img-stat"><div class="img-stat-val">'+fmtSize(file.size)+'</div><div class="img-stat-key">File size</div></div>'
-    +'<div class="img-stat"><div class="img-stat-val">'+(file.type.split('/')[1]||'?').toUpperCase()+'</div><div class="img-stat-key">Format</div></div>'
+    +'<div class="img-stat"><div class="img-stat-val">'+esc((file.type.split('/')[1]||'?').replace('svg+xml','svg').toUpperCase())+'</div><div class="img-stat-key">Format</div></div>'
     +'</div>';
 }
 function enBtn(id){var b=document.getElementById(id);if(b)b.disabled=false;}

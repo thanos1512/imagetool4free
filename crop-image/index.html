@@ -24,11 +24,11 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2885801344245320" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Image Cropper", "url": "https://imagetools4free.vercel.app/crop-image/", "description": "Crop any part of an image using exact pixel values. Free online cropper that runs entirely in your browser.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imagetools4free.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Image Cropper", "item": "https://imagetools4free.vercel.app/crop-image/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does cropping reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. The cropped area is saved as PNG with every pixel unchanged."}}, {"@type": "Question", "name": "How do I find the size of my image?", "acceptedAnswer": {"@type": "Answer", "text": "It is shown above the crop settings after you upload. You can also use our Image Info tool."}}, {"@type": "Question", "name": "What if my crop area goes past the edge?", "acceptedAnswer": {"@type": "Answer", "text": "Any part outside the picture will be transparent in the download, so keep X + width and Y + height within the image size."}}, {"@type": "Question", "name": "Is the cropper free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, needs no signup and adds no watermark."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Image Cropper", "url": "https://imagetools4free.vercel.app/crop-image/", "description": "Crop any part of an image using exact pixel values. Free online cropper that runs entirely in your browser.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imagetools4free.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Image Cropper", "item": "https://imagetools4free.vercel.app/crop-image/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does cropping reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "Not in a way you can see. The cropped area keeps its original pixels; a JPG is saved again at high quality, and choosing PNG under Save as keeps every pixel unchanged."}}, {"@type": "Question", "name": "How do I find the size of my image?", "acceptedAnswer": {"@type": "Answer", "text": "It is shown above the crop settings after you upload. You can also use our Image Info tool."}}, {"@type": "Question", "name": "What if my crop area goes past the edge?", "acceptedAnswer": {"@type": "Answer", "text": "Any part outside the picture will be transparent in the download, so keep X + width and Y + height within the image size."}}, {"@type": "Question", "name": "Is the cropper free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, needs no signup and adds no watermark."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -91,7 +91,7 @@
 <p>To get an image with an exact size such as 1080 × 1080 without stretching, crop it to the right shape first (a square in this case), then use the <a href="/image-resizer/">Image Resizer</a> to change it to the final size.</p>
 <h2>Frequently asked questions</h2>
 <h3>Does cropping reduce quality?</h3>
-<p>No. The cropped area is saved as PNG with every pixel unchanged.</p>
+<p>Not in a way you can see. The cropped area keeps its original pixels; a JPG is saved again at high quality, and choosing PNG under Save as keeps every pixel unchanged.</p>
 <h3>How do I find the size of my image?</h3>
 <p>It is shown above the crop settings after you upload. You can also use our Image Info tool.</p>
 <h3>What if my crop area goes past the edge?</h3>
@@ -113,7 +113,7 @@
     <p class="foot-note">© 2026 ImageTools4Free. All image processing happens in your browser. Your files are never uploaded.</p>
   </div>
 </footer>
-<script src="/assets/common.js?v=9"></script>
+<script src="/assets/common.js?v=10"></script>
 <script>
 var cropper=null,cropR=0;
 function cropLoad(inp){

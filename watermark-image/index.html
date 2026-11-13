@@ -24,7 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2885801344245320" crossorigin="anonymous"></script>
@@ -53,7 +53,7 @@
         <div class="settings">
           <div class="settings-title">Settings</div>
           <div class="field"><label for="wm-text">Watermark text</label><input type="text" id="wm-text" value="© ImageTools4Free" style="width:100%" oninput="wmPreview()"></div>
-          <div class="field"><label for="wm-size">Text size</label><div class="range-row"><input type="range" id="wm-size" min="12" max="200" value="48" oninput="document.getElementById('wm-sv').textContent=this.value+'px';wmPreview()"><span class="range-val" id="wm-sv">48px</span></div></div>
+          <div class="field"><label for="wm-size">Text size</label><div class="range-row"><input type="range" id="wm-size" min="1" max="25" step="0.5" value="5" oninput="document.getElementById('wm-sv').textContent=this.value+'%';wmPreview()"><span class="range-val" id="wm-sv">5%</span></div><p class="hint sm">A share of the picture's height, so it looks the same on small and large photos.</p></div>
           <div class="field"><label for="wm-op">Opacity</label><div class="range-row"><input type="range" id="wm-op" min="5" max="100" value="50" oninput="document.getElementById('wm-ov').textContent=this.value+'%';wmPreview()"><span class="range-val" id="wm-ov">50%</span></div></div>
           <div class="field"><label for="wm-pos">Position</label>
             <select id="wm-pos" style="width:100%" onchange="wmPreview()">
@@ -83,7 +83,7 @@
 <li>Upload your photo. A live preview appears on the right.</li>
 <li>Type your watermark text, for example your name, website or brand.</li>
 <li>Adjust the <strong>Text size</strong>, <strong>Opacity</strong>, <strong>Position</strong> and <strong>Color</strong>. The preview updates as you go.</li>
-<li>Press <strong>Download with watermark</strong> to save the result as a PNG.</li>
+<li>Press <strong>Download with watermark</strong>. The picture is saved in its original format unless you pick another one under <strong>Save as</strong>.</li>
 </ol>
 <h2>Why add a watermark?</h2>
 <p>A watermark shows who made a picture and makes it harder for others to reuse it without credit. Photographers, artists, online sellers and social media creators often add their name or website to images before posting them.</p>
@@ -113,33 +113,39 @@
     <p class="foot-note">© 2026 ImageTools4Free. All image processing happens in your browser. Your files are never uploaded.</p>
   </div>
 </footer>
-<script src="/assets/common.js?v=9"></script>
+<script src="/assets/common.js?v=10"></script>
 <script>
-function wmLoad(inp){loadImg(inp.files[0],'wm',function(img,file){wmPreview();enBtn('wm-btn');});}
-function wmDraw(){
-  var img=imgs['wm'];if(!img)return null;
+var wmThumb=null;
+function wmLoad(inp){loadImg(inp.files[0],'wm',function(img,file){wmThumb=thumbCanvas(img,1100);wmPreview();enBtn('wm-btn');});}
+// Draw src with the watermark. Sizes are a share of the picture, so the preview and the download match.
+function wmDraw(src){
+  var W=src.width,H=src.height;
   var text=document.getElementById('wm-text').value||'Watermark';
-  var size=parseInt(document.getElementById('wm-size').value);
+  var size=Math.max(6,Math.min(W,H)*parseFloat(document.getElementById('wm-size').value)/100);
   var op=parseInt(document.getElementById('wm-op').value)/100;
   var color=document.getElementById('wm-color').value;
   var pos=document.getElementById('wm-pos').value;
-  var c=cv(img.width,img.height),ctx=c.getContext('2d');
-  ctx.drawImage(img,0,0);ctx.font='bold '+size+'px Arial';ctx.fillStyle=color;ctx.globalAlpha=op;
-  var tw=ctx.measureText(text).width,pad=size*0.5,x,y;
-  if(pos==='br'){x=img.width-tw-pad;y=img.height-pad;}
-  else if(pos==='bl'){x=pad;y=img.height-pad;}
-  else if(pos==='tr'){x=img.width-tw-pad;y=size+pad;}
+  var c=cv(W,H),ctx=c.getContext('2d');
+  ctx.drawImage(src,0,0,W,H);ctx.font='bold '+size+'px Arial';
+  var tw=ctx.measureText(text).width,pad=size*0.5,room=W-2*pad;
+  if(tw>room&&room>0){size=Math.max(4,size*room/tw);pad=Math.min(pad,size*0.5);ctx.font='bold '+size+'px Arial';tw=ctx.measureText(text).width;}
+  ctx.fillStyle=color;ctx.globalAlpha=op;
+  var x,y;
+  if(pos==='br'){x=W-tw-pad;y=H-pad;}
+  else if(pos==='bl'){x=pad;y=H-pad;}
+  else if(pos==='tr'){x=W-tw-pad;y=size+pad;}
   else if(pos==='tl'){x=pad;y=size+pad;}
-  else{x=(img.width-tw)/2;y=(img.height+size)/2;}
-  ctx.fillText(text,x,y);return c;
+  else{x=(W-tw)/2;y=(H+size*0.7)/2;}
+  ctx.fillText(text,Math.max(0,x),y);return c;
 }
 function wmPreview(){
-  var c=wmDraw();if(!c)return;
-  var box=document.getElementById('wm-preview'),el=box.querySelector('img');
-  if(!el){box.innerHTML='';el=document.createElement('img');el.style.cssText='max-width:100%;max-height:260px;border-radius:8px';box.appendChild(el);}
-  el.src=c.toDataURL();
+  if(!wmThumb)return;
+  var c=wmDraw(wmThumb),box=document.getElementById('wm-preview');
+  c.style.cssText='max-width:100%;max-height:420px;width:auto;height:auto;border-radius:8px;display:block;margin:0 auto';
+  c.setAttribute('role','img');c.setAttribute('aria-label','Preview of your image with the watermark');
+  box.innerHTML='';box.appendChild(c);
 }
-function doWatermark(){var c=wmDraw();if(!c)return;exportImage(c,'watermarked');}
+function doWatermark(){var img=imgs['wm'];if(!img)return;exportImage(wmDraw(img),outName('wm','-watermarked','watermarked'));}
 </script>
 </body>
 </html>

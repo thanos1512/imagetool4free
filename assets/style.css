@@ -7,7 +7,7 @@
 @font-face{font-family:"Unbounded";src:url(/assets/fonts/unbounded-logo.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   --paper:#f2f4f8; --surface:#ffffff; --surface-2:#f7f8fb; --line:#dbe1ec; --line-2:#c7cfdf;
-  --ink:#17203a; --ink-2:#4b5672; --ink-3:#6b7590;
+  --ink:#17203a; --ink-2:#4b5672; --ink-3:#5b6580;
   --brand:#2c4bdb; --brand-ink:#ffffff; --brand-soft:#e8edff; --brand-hover:#2440c2;
   --mark:#e2337a; --ok:#11805a; --ok-soft:#e3f5ee; --warn:#a65a00;
   --r-lg:16px; --r-md:12px; --r-sm:8px;
@@ -179,8 +179,9 @@ input[type=color]{width:56px;height:40px;border:1.5px solid var(--line-2)!import
 .result-panel .img-stats{justify-content:flex-start}
 .out-box{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;margin-top:12px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink-2);word-break:break-all;max-height:140px;overflow-y:auto;white-space:pre-wrap}
 .meta-tbl{width:100%;border-collapse:collapse}
-.meta-tbl td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:14.5px;text-align:left}
-.meta-tbl td:first-child{color:var(--ink-2);width:42%}
+.meta-tbl td,.meta-tbl th{padding:9px 10px;border-bottom:1px solid var(--line);font-size:14.5px;text-align:left;font-weight:400}
+.meta-tbl th{color:var(--ink-2);width:42%}
+.meta-tbl td{overflow-wrap:anywhere}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin-top:12px}
 .status-note{color:var(--ink-2);font-size:14.5px;margin-bottom:10px}
 
